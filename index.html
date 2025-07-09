@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏天地 - 免费在线游戏平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 烟雾背景效果 -->
+    <div class="smoke-background">
+        <canvas class="smoke-canvas" id="smokeCanvas"></canvas>
+    </div>
+    
+    <!-- 鼠标跟随烟雾效果 -->
+    <div class="mouse-smoke" id="mouseSmoke"></div>
+    
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 class="logo">🎮 游戏天地</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-link active">首页</a></li>
+                    <li><a href="#popular" class="nav-link">热门游戏</a></li>
+                    <li><a href="#new" class="nav-link">最新游戏</a></li>
+                    <li><a href="#categories" class="nav-link">分类</a></li>
+                </ul>
+            </nav>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="搜索游戏..." class="search-input">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 横幅区域 -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">发现最棒的免费在线游戏</h2>
+                    <p class="hero-subtitle">无需下载，即点即玩！数千款精彩游戏等你来体验</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 游戏分类 -->
+        <section class="categories-section">
+            <div class="container">
+                <h3 class="section-title">游戏分类</h3>
+                <div class="categories-grid">
+                    <button class="category-btn active" data-category="all">
+                        <i class="fas fa-th"></i>
+                        全部游戏
+                    </button>
+                    <button class="category-btn" data-category="action">
+                        <i class="fas fa-fist-raised"></i>
+                        动作游戏
+                    </button>
+                    <button class="category-btn" data-category="puzzle">
+                        <i class="fas fa-puzzle-piece"></i>
+                        益智游戏
+                    </button>
+                    <button class="category-btn" data-category="racing">
+                        <i class="fas fa-car"></i>
+                        赛车游戏
+                    </button>
+                    <button class="category-btn" data-category="adventure">
+                        <i class="fas fa-map"></i>
+                        冒险游戏
+                    </button>
+                    <button class="category-btn" data-category="sports">
+                        <i class="fas fa-football-ball"></i>
+                        体育游戏
+                    </button>
+                    <button class="category-btn" data-category="strategy">
+                        <i class="fas fa-chess"></i>
+                        策略游戏
+                    </button>
+                    <button class="category-btn" data-category="shooter">
+                        <i class="fas fa-bullseye"></i>
+                        射击游戏
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 游戏网格 -->
+        <section class="games-section">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-title">精选游戏</h3>
+                    <div class="sort-options">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="popular">最受欢迎</option>
+                            <option value="newest">最新发布</option>
+                            <option value="rating">评分最高</option>
+                            <option value="name">按名称排序</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="games-grid" id="gamesGrid">
+                    <!-- 游戏卡片将通过 JavaScript 动态生成 -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="load-more-btn" id="loadMoreBtn">加载更多游戏</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>游戏天地</h4>
+                    <p>最好的免费在线游戏平台，为您提供数千款精彩游戏。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>游戏分类</h4>
+                    <ul>
+                        <li><a href="#action">动作游戏</a></li>
+                        <li><a href="#puzzle">益智游戏</a></li>
+                        <li><a href="#racing">赛车游戏</a></li>
+                        <li><a href="#adventure">冒险游戏</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#privacy">隐私政策</a></li>
+                        <li><a href="#terms">使用条款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 游戏天地. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 游戏详情模态框 -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="game-details" id="gameDetails">
+                <!-- 游戏详情将通过 JavaScript 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>加载中...</p>
+        </div>
+    </div>
+
+    <!-- 全屏游戏详情页面 -->
+    <div class="fullscreen-detail" id="fullscreenDetail">
+        <div class="fullscreen-detail-content" id="fullscreenDetailContent">
+            <!-- 详情内容将通过 JavaScript 动态加载 -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
